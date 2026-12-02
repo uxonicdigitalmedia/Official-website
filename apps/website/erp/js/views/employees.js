@@ -102,7 +102,7 @@ export async function employeesList(root, _p, query, alive) {
 
     root.innerHTML = `
       ${pageHead('Employees', `${activeCount} active · ${money(payrollTotal)} monthly salaries`,
-        `<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export</button>
+        `<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export PDF</button>
          <button class="btn btn-primary" id="add"><i class="fas fa-user-plus"></i> Add employee</button>`)}
       <div class="toolbar">
         <div class="seg-tabs">${['active', 'inactive', 'all'].map((f) => `<button data-f="${f}" class="${f === filter ? 'on' : ''}">${f}</button>`).join('')}</div>

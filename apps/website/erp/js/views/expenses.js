@@ -30,7 +30,7 @@ export async function expensesView(root, _p, query, alive) {
 
   root.innerHTML = `
     ${pageHead('Expenses', `${fmonth(month)} · ${money(d.totals.amount)} spent · ${money(d.totals.gst)} GST input credit`,
-      `${d.expenses.length ? '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export</button>' : ''}
+      `${d.expenses.length ? '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export PDF</button>' : ''}
        ${can ? '<button class="btn btn-primary" id="add"><i class="fas fa-plus"></i> Add expense</button>' : ''}`)}
     <div class="toolbar">
       <div class="date-nav">

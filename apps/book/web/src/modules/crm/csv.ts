@@ -1,3 +1,4 @@
+import { printTablePdf } from '@/lib/printPdf';
 import Papa from 'papaparse';
 
 export const IMPORT_FIELDS = ['name', 'phone', 'email', 'company_name', 'source', 'status', 'priority', 'notes'] as const;
@@ -67,4 +68,9 @@ export function downloadText(filename: string, text: string, type = 'text/csv;ch
   a.click();
   a.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function printCsvPdf(filename: string, text: string) {
+  const parsed = Papa.parse<string[]>(text.replace(/^\uFEFF/, ''), { skipEmptyLines: true });
+  printTablePdf(filename.replace(/\.csv$/i, '').replace(/[-_]/g, ' '), parsed.data);
 }

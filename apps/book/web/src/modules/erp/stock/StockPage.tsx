@@ -1,3 +1,4 @@
+import { printTablePdf } from '@/lib/printPdf';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -34,17 +35,13 @@ export function StockPage() {
 
   const exportCsv = () => {
     const csv = Papa.unparse(rows.map((r) => ({ product: r.product.name, sku: r.product.sku ?? '', quantity: r.quantity, unit: r.product.unit, cost: Number(r.product.purchase_price), value: r.quantity * Number(r.product.purchase_price) })));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-    a.download = `stock-${new Date().toLocaleDateString('en-CA')}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    printTablePdf('Stock', Papa.parse<string[]>(csv, { skipEmptyLines: true }).data);
   };
 
   return (
     <>
       <PageHeader title={t('erp.stock')} description={t('erp.stock_subtitle')}
-        actions={can('data.export') && hasFeature('export') && rows.length > 0 && <Button variant="secondary" onClick={exportCsv}><Download className="size-4" aria-hidden />{t('crm.export')}</Button>} />
+        actions={can('data.export') && hasFeature('export') && rows.length > 0 && <Button variant="secondary" onClick={exportCsv}><Download className="size-4" aria-hidden />{t('crm.export_pdf')}</Button>} />
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <KpiCard label={t('erp.kpi.stock_value')} value={formatINR(value, 0)} hint={t('erp.at_purchase_price')} />
         <KpiCard label={t('erp.kpi.items_in_stock')} value={rows.filter((r) => r.quantity > 0).length} />

@@ -20,7 +20,7 @@ export async function payrollView(root, _p, query, alive) {
 
   root.innerHTML = `
     ${pageHead('Payroll', `${fmonth(month)} · salary = monthly salary × paid days ÷ working days`,
-      `${rows.length ? '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export</button>' : ''}
+      `${rows.length ? '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export PDF</button>' : ''}
        <button class="btn btn-primary" id="gen"><i class="fas fa-calculator"></i> ${rows.length ? 'Recalculate' : 'Generate payroll'}</button>`)}
     <div class="toolbar">
       <div class="date-nav">

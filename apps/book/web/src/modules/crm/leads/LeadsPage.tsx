@@ -14,7 +14,7 @@ import { PAGE_SIZE, useBulkUpdateLeads, useExport, useLeadSources, useLeads, use
 import { LeadStatusBadge, PriorityBadge } from '../components/badges';
 import { OwnerSelect } from '../components/OwnerSelect';
 import { QuickActions } from '../components/QuickActions';
-import { downloadText, toCsv } from '../csv';
+import { printCsvPdf, toCsv } from '../csv';
 import { useUrlState } from '../useUrlState';
 import { ImportLeadsDialog } from './ImportLeadsDialog';
 import { LeadFormDialog } from './LeadFormDialog';
@@ -56,7 +56,7 @@ export function LeadsPage() {
   const doExport = async () => {
     try {
       const data = await exp.mutateAsync('leads');
-      downloadText(`leads-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(data, ['name', 'phone', 'email', 'company_name', 'source', 'status', 'priority', 'owner', 'follow_up_at', 'created_at', 'notes']));
+      printCsvPdf(`leads-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(data, ['name', 'phone', 'email', 'company_name', 'source', 'status', 'priority', 'owner', 'follow_up_at', 'created_at', 'notes']));
     } catch (e) { toast.error(errorMessage(e, t)); }
   };
 
@@ -69,7 +69,7 @@ export function LeadsPage() {
           <>
             {can('data.export') && (
               <Button variant="secondary" onClick={doExport} loading={exp.isPending} disabled={!hasFeature('export')} title={hasFeature('export') ? undefined : t('crm.export_plan')}>
-                <Download className="size-4" aria-hidden />{t('crm.export')}
+                <Download className="size-4" aria-hidden />{t('crm.export_pdf')}
               </Button>
             )}
             {can('crm.import') && writable && <Button variant="secondary" onClick={() => setImportOpen(true)}><Upload className="size-4" aria-hidden />{t('crm.import')}</Button>}

@@ -79,6 +79,7 @@ const RULES = {
   tasks: { read: ALL, write: ALL },
   leads: { read: ['admin', 'accountant'], write: ['admin', 'accountant'] },
   clients: { read: ['admin', 'accountant', 'hr'], write: ['admin', 'accountant'] },
+  onboarding: { read: ['admin', 'accountant', 'hr'], write: ['admin', 'accountant'] },
   invoices: { read: ['admin', 'accountant'], write: ['admin', 'accountant'] },
   payments: { read: ['admin', 'accountant'], write: ['admin', 'accountant'] },
   quotes: { read: ['admin', 'accountant'], write: ['admin', 'accountant'] },
