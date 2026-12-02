@@ -1,24 +1,23 @@
-# Environment variables — NEVER commit these
-.env.local
-.env.*.local
-.env.production
-
-# Node
+.build/
 node_modules/
-npm-debug.log*
-
-# Local dev server (contains hardcoded keys)
-local-server.mjs
-
-# Uploads folder (resumes stored locally during dev)
-uploads/
-
-# macOS
+.env
+.env.*
+!.env.example
 .DS_Store
 
-# Vercel
+# Local repository history and development/build output
+.repo-history/
 .vercel/
-
-# Editor
-.vscode/
-*.swp
+**/dist/
+**/coverage/
+**/test-results/
+**/playwright-report/
+**/*.tsbuildinfo
+**/__pycache__/
+**/*.log
+**/.env
+**/.env.*
+!**/.env.example
+**/uploads/
+**/supabase/.temp/
+**/supabase/.branches/

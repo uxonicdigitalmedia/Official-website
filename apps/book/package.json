@@ -1,0 +1,25 @@
+{
+  "name": "uxonic-books",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "typecheck": "npm run typecheck -w @uxonic/shared && npm run typecheck -w web",
+    "lint": "npm run lint -w web",
+    "test": "npm run test -w @uxonic/shared && npm run test -w web",
+    "test:db": "node --test --test-concurrency=1 \"supabase/tests/*.test.mjs\"",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "generate:marketing": "node docs/marketing/build-suite.mjs marketing"
+  },
+  "devDependencies": {
+    "pg": "8.16.3"
+  }
+}

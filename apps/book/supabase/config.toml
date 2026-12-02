@@ -1,0 +1,92 @@
+# Supabase CLI configuration (local development + linked projects).
+# Production/staging values (site_url, redirect URLs, SMTP) are set per project in the dashboard
+# or with `supabase config push`; keep them in sync with this file.
+project_id = "uxonic-books"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[storage]
+enabled = true
+file_size_limit = "2MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/auth/callback", "https://books.uxonicdigital.com/auth/callback"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+minimum_password_length = 8
+password_requirements = "letters_digits"
+
+[auth.rate_limit]
+email_sent = 4
+sign_in_sign_ups = 30
+token_verifications = 30
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+secure_password_change = true
+max_frequency = "1m0s"
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[functions.invite-member]
+verify_jwt = false   # the function checks the user itself (auth.getUser); works with the new JWT signing keys
+
+[functions.task-reminders]
+verify_jwt = false   # protected by CRON_SECRET instead (called by the scheduler, not a user)
+
+[functions.billing-document]
+static_files = ["./functions/_shared/fonts/*.ttf"]   # PDF fonts (₹ glyph)
+verify_jwt = false   # the function checks the user itself (auth.getUser)
+
+[functions.billing-share]
+static_files = ["./functions/_shared/fonts/*.ttf"]   # PDF fonts (₹ glyph)
+verify_jwt = false   # public customer link; access is by unguessable share token
+
+[functions.support-notify]
+verify_jwt = false   # the function checks the user itself (auth.getUser); reads the ticket under RLS
+
+[functions.subscription-reminders]
+verify_jwt = false   # protected by CRON_SECRET (called by Supabase Cron)
+
+[functions.billing-checkout]
+verify_jwt = false   # the function checks the user itself (auth.getUser) and org.billing.manage
+
+[functions.razorpay-webhook]
+verify_jwt = false   # called by Razorpay; protected by the webhook signature
+
+[functions.billing-daily]
+static_files = ["./functions/_shared/fonts/*.ttf"]   # PDF fonts (₹ glyph)
+verify_jwt = false   # protected by CRON_SECRET
+
+# Google sign-in (local CLI stack). For the hosted project, set the same values in
+# Dashboard → Authentication → Sign In / Providers → Google.
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+skip_nonce_check = false
+
+[functions.account-email]
+static_files = ["./functions/_shared/fonts/*.ttf"]   # PDF fonts (₹ glyph)
+verify_jwt = false   # checks the user itself, or the owner's x-platform-key for receipts

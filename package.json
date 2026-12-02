@@ -1,20 +1,19 @@
 {
-  "name": "uxonic-digital-solutions",
-  "version": "1.0.0",
-  "description": "UXONIC Digital Solutions — Website + Admin Panel",
-  "type": "module",
-  "engines": {
-    "node": ">=20.x"
-  },
+  "name": "uxonic-projects",
+  "private": true,
+  "description": "One local workspace for the UXONIC website and Books application",
   "scripts": {
-    "dev": "node local-server.mjs",
-    "start": "node local-server.mjs"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.43.4",
-    "bcryptjs": "^2.4.3",
-    "formidable": "^3.5.1",
-    "jsonwebtoken": "^9.0.2",
-    "resend": "^6.28.1"
+    "dev": "npm run dev:website",
+    "start": "npm run dev:website",
+    "dev:website": "npm --prefix apps/website run dev",
+    "dev:books": "npm --prefix apps/book run dev",
+    "install:website": "npm --prefix apps/website install",
+    "install:books": "npm --prefix apps/book install",
+    "build:books": "npm --prefix apps/book run build",
+    "test:books": "npm --prefix apps/book run test",
+    "typecheck:books": "npm --prefix apps/book run typecheck",
+    "build:website": "node scripts/build-website.mjs",
+    "generate:book-pages": "npm --prefix apps/book run generate:marketing",
+    "test:website": "npm --prefix apps/website run test:cms"
   }
 }

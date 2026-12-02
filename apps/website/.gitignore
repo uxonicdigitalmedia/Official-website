@@ -1,0 +1,23 @@
+# Environment variables — NEVER commit these
+.env.local
+.env.*.local
+.env.production
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local dev server reads ignored .env.local; its source is safe to version.
+
+# Uploads folder (resumes stored locally during dev)
+uploads/
+
+# macOS
+.DS_Store
+
+# Vercel
+.vercel/
+
+# Editor
+.vscode/
+*.swp

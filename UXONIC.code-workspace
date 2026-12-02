@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+      "name": "UXONIC \u2014 Start here",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "git.scanRepositories": [
+      "."
+    ],
+    "files.exclude": {
+      "**/.DS_Store": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true
+    }
+  }
+}
