@@ -15,6 +15,25 @@ function card(p) {
   if(p.description)article.append(element('p','work-description',p.description));
   return article;
 }
+function renderMarquee(root, list) {
+  root.replaceChildren();
+  if(!list.length)return;
+  const track=element('div','work-logo-track');
+  const makeGroup=(duplicate=false)=>{
+    const group=element('div','work-logo-group');
+    if(duplicate){group.setAttribute('aria-hidden','true');group.inert=true;}
+    for(const p of list){
+      const tile=element(p.url&&safeUrl(p.url)?'a':'div','work-logo-tile');
+      if(tile.tagName==='A'){tile.href=p.url;tile.target='_blank';tile.rel='noopener noreferrer';tile.setAttribute('aria-label',`View ${p.title}`);}
+      const img=element('img');img.src=p.image;img.alt=duplicate?'':p.title;img.loading='lazy';img.decoding='async';
+      img.addEventListener('error',()=>{img.hidden=true;tile.append(element('span','work-logo-fallback',p.title));},{once:true});
+      tile.append(img);group.append(tile);
+    }
+    return group;
+  };
+  // Repeat the complete set so the loop has no visible jump.
+  track.append(makeGroup(),makeGroup(true));root.append(track);
+}
 function renderWork() {
   if(filter!=='All'&&!categories.includes(filter))filter='All';
   document.querySelectorAll('[data-work-filters]').forEach(root=>{
@@ -28,9 +47,11 @@ function renderWork() {
   });
   let visible=0;
   document.querySelectorAll('[data-work-grid]').forEach(root=>{
-    const featured=root.dataset.workGrid==='featured';
-    const list=featured?projects.filter(p=>p.featured).slice(0,4):projects.filter(p=>filter==='All'||p.categories.includes(filter));
-    root.replaceChildren(...list.map(card));if(!featured)visible=list.length;
+    const marquee=root.dataset.workGrid==='home-marquee';
+    const featured=root.dataset.workGrid==='featured'||marquee;
+    const list=featured?projects.filter(p=>p.featured).slice(0,marquee?20:4):projects.filter(p=>filter==='All'||p.categories.includes(filter));
+    if(marquee)renderMarquee(root,list);else root.replaceChildren(...list.map(card));
+    if(!featured)visible=list.length;
   });
   document.querySelectorAll('[data-work-empty]').forEach(e=>{e.hidden=visible>0;e.textContent=loaded?'New work is on the way. Let’s talk about your next project.':portfolioMessage;});
   document.querySelectorAll('[data-work-status]').forEach(e=>e.textContent=`${visible} project${visible===1?'':'s'}${filter==='All'?'':` in ${filter}`}`);
