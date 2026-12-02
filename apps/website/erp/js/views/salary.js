@@ -53,7 +53,7 @@ export async function salaryView(root, _p, query, alive) {
 
   root.innerHTML = `
     ${pageHead('Salary', `${fmonth(month)} · how much each employee got and what is still to give`,
-      `${rows.length ? '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export</button>' : ''}
+      `${rows.length ? '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export PDF</button>' : ''}
        <a class="btn btn-ghost" href="#/payroll?month=${month}"><i class="fas fa-calculator"></i> Payroll</a>`)}
     <div class="toolbar">
       <div class="date-nav">

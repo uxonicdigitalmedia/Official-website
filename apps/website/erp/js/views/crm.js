@@ -94,7 +94,7 @@ export async function leadsView(root, _p, query, alive) {
     root.innerHTML = `
       ${pageHead('Leads & CRM', `${open.length} open · ${money(open.reduce((t, l) => t + Number(l.value || 0), 0))} in pipeline${due.length ? ` · <span class="t-red">${due.length} follow-up${due.length === 1 ? '' : 's'} due</span>` : ''}`,
         `${can && pending ? `<button class="btn btn-ghost" id="import"><i class="fas fa-globe"></i> Import ${pending} website enquir${pending === 1 ? 'y' : 'ies'}</button>` : ''}
-         <button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> CSV</button>
+         <button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export PDF</button>
          ${can ? '<button class="btn btn-primary" id="add"><i class="fas fa-plus"></i> Add lead</button>' : ''}`)}
       <div class="stats stats-4">
         <div class="stat"><span class="stat-label">Open leads</span><span class="stat-val">${open.length}</span><span class="stat-sub">${leads.filter((l) => l.status === 'new').length} new, not contacted</span></div>

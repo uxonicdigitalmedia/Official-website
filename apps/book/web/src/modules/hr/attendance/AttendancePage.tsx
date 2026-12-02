@@ -1,3 +1,4 @@
+import { printTablePdf } from '@/lib/printPdf';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -35,11 +36,7 @@ export function AttendancePage() {
       ...Object.fromEntries(days.map((d, i) => [d.slice(8), e.cells[i] ?? ''])),
       present: e.present, half_days: e.half, absent: e.absent, leave: e.leave, late: e.late, hours: Math.round(e.worked_minutes / 6) / 10,
     }));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([Papa.unparse(rows)], { type: 'text/csv' }));
-    a.download = `attendance-${f.month}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    printTablePdf('Attendance', Papa.parse<string[]>(Papa.unparse(rows), { skipEmptyLines: true }).data);
   };
 
   return (
@@ -47,7 +44,7 @@ export function AttendancePage() {
       <PageHeader title={t('hr.attendance')} description={manage ? t('hr.attendance_subtitle_manager') : t('hr.attendance_subtitle')}
         actions={<div className="flex flex-wrap items-center gap-2">
           <MonthNav month={f.month} onChange={(m) => setF({ month: m })} max={now} />
-          {can('data.export') && hasFeature('export') && <Button variant="secondary" onClick={exportCsv} disabled={!q.data?.employees.length}><Download className="size-4" aria-hidden />{t('crm.export')}</Button>}
+          {can('data.export') && hasFeature('export') && <Button variant="secondary" onClick={exportCsv} disabled={!q.data?.employees.length}><Download className="size-4" aria-hidden />{t('crm.export_pdf')}</Button>}
         </div>} />
       <Card>
         <div className="flex flex-wrap gap-x-4 gap-y-2 border-b border-border px-4 py-3 text-xs text-muted" aria-label={t('hr.legend')}>

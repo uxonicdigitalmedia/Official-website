@@ -186,17 +186,14 @@ export function errorView(root, err, retry) {
   root.querySelector('#retry')?.addEventListener('click', retry);
 }
 
-/** Download rows as CSV */
+/** Opens a print-ready report; choose Save as PDF in the browser dialog. */
 export function downloadCsv(filename, rows) {
-  const csv = rows.map((r) => r.map((c) => {
-    const s = String(c ?? '');
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  }).join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const win=window.open('','_blank');
+  if(!win){alert('Allow popups to export PDF.');return;}
+  const title=filename.replace(/\.csv$/i,'').replace(/[-_]/g,' ');
+  const [head=[],...body]=rows;
+  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:15mm}body{font:12px Arial;color:#102540}h1{border-bottom:3px solid #b9904d;padding-bottom:12px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:7px;text-align:left}th{background:#102540;color:white}tr{break-inside:avoid}</style></head><body><h1>UXONIC · ${esc(title)}</h1><table><thead><tr>${head.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table><script>onload=()=>print()<\/script></body></html>`);
+  win.document.close();
 }
 
 export const go = (hash) => { location.hash = hash; };

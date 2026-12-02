@@ -52,7 +52,7 @@ export async function auditView(root, _p, query, alive) {
   const resources = [...new Set(entries.map((e) => e.resource))].sort();
   const when = (ts) => new Date(ts).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
   root.innerHTML = `
-    ${pageHead('Audit log', 'Every change and sign-in — who did what, and when (latest 300)', '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export</button>')}
+    ${pageHead('Audit log', 'Every change and sign-in — who did what, and when (latest 300)', '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export PDF</button>')}
     <div class="toolbar"><select id="res" class="pill-select" aria-label="Filter"><option value="">Everything</option>${resources.map((r) => `<option value="${r}" ${r === query.resource ? 'selected' : ''}>${esc(RES_LABEL[r] || r)}</option>`).join('')}</select></div>
     ${entries.length ? `<div class="table-wrap"><table class="table">
       <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Area</th><th>Details</th></tr></thead>

@@ -7,6 +7,7 @@ import { employeesList, employeeDetail } from './views/employees.js';
 import { attendanceDay, attendanceMonth } from './views/attendance.js';
 import { payrollView, payslipView } from './views/payroll.js';
 import { clientsList, clientDetail } from './views/clients.js';
+import { onboardingList, onboardingEditor } from './views/onboarding.js';
 import { leadsView, leadDetail } from './views/crm.js';
 import { salaryView, salaryEmployee } from './views/salary.js';
 import { productsList, productDetail } from './views/products.js';
@@ -42,6 +43,9 @@ const ROUTES = [
   [/^\/tasks$/, tasksView, 'tasks', 'Tasks', 'tasks'],
   [/^\/leads$/, leadsView, 'leads', 'Leads & CRM', 'leads'],
   [/^\/leads\/(\d+)$/, leadDetail, 'leads', 'Lead', 'leads'],
+  [/^\/onboarding$/, onboardingList, 'onboarding', 'Onboard Clients', 'onboarding'],
+  [/^\/onboarding\/new$/, onboardingEditor, 'onboarding', 'Onboard Client', 'onboarding'],
+  [/^\/onboarding\/(\d+)$/, onboardingEditor, 'onboarding', 'Onboarding', 'onboarding'],
   [/^\/clients$/, clientsList, 'clients', 'Clients', 'clients'],
   [/^\/clients\/(\d+)$/, clientDetail, 'clients', 'Client', 'clients'],
   [/^\/quotes$/, quotesList, 'quotes', 'Quotations', 'quotes'],

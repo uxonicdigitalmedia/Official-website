@@ -45,7 +45,7 @@ export async function reportsView(root, _p, query, alive) {
 
   root.innerHTML = `
     ${pageHead('Reports & P&L', `${fmonth(d.from)} – ${fmonth(d.to)} · cash basis (money actually received and spent)`,
-      '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export P&L</button>')}
+      '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export P&L PDF</button>')}
     <div class="toolbar"><div class="date-nav">
       <label class="muted small" for="from">From</label><input type="month" id="from" value="${d.from}">
       <label class="muted small" for="to">To</label><input type="month" id="to" value="${d.to}">
@@ -123,7 +123,7 @@ export async function gstView(root, _p, query, alive) {
 
   root.innerHTML = `
     ${pageHead('GST report', `${fmonth(month)} · outward supplies (GSTR-1 style) and input tax credit — share the export with your CA`,
-      '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export for CA</button>')}
+      '<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export PDF for CA</button>')}
     <div class="toolbar"><div class="date-nav">
       <a class="icon-btn" href="#/gst?month=${shift(-1)}" aria-label="Previous month"><i class="fas fa-chevron-left"></i></a>
       <input type="month" id="month" value="${month}">

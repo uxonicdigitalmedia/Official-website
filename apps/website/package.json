@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "node local-server.mjs",
     "start": "node local-server.mjs",
-    "test:cms": "node --test tests/cms.test.mjs",
+    "test:cms": "node --test tests/cms.test.mjs tests/onboarding.test.mjs",
     "test:cms:browser": "node tests/cms.browser.mjs"
   },
   "dependencies": {

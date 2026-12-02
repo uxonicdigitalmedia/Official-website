@@ -21,10 +21,11 @@ import { clients, invoices, payments, quotes, recurring, expenses, runDueRecurri
 import { settings, dashboard, reports, gst, users, audit, backup, writeAudit } from './_lib/erp/insights.js';
 import { employeePortal, clientPortal } from './_lib/erp/portal.js';
 import { leads } from './_lib/erp/crm.js';
+import { onboarding } from './_lib/erp/onboarding.js';
 
 const STAFF = {
   dashboard, settings, employees, attendance, timesheets, leaves, advances, payroll, salary,
-  products, members, tasks, leads, clients, invoices, payments, quotes, recurring, expenses,
+  products, members, tasks, leads, clients, onboarding, invoices, payments, quotes, recurring, expenses,
   reports, gst, users, audit, backup,
 };
 const EMPLOYEE = new Set(['me', 'me-checkin', 'me-checkout', 'me-leaves', 'me-payslip', 'me-timesheet', 'me-tasks']);

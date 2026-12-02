@@ -7,7 +7,7 @@ import { errorMessage } from '@/lib/errors';
 import { Button, Card, EmptyState, ErrorState, Input, PageHeader, Pagination, Skeleton, Table, Td, Th, cn, useToast } from '@/components/ui';
 import { PAGE_SIZE, useCompanies, useContacts, useExport, usePersonName } from '../api';
 import { QuickActions } from '../components/QuickActions';
-import { downloadText, toCsv } from '../csv';
+import { printCsvPdf, toCsv } from '../csv';
 import { useUrlState } from '../useUrlState';
 import { CompanyFormDialog } from './CompanyFormDialog';
 import { ContactFormDialog } from './ContactFormDialog';
@@ -36,7 +36,7 @@ export function ContactsPage() {
   const doExport = async () => {
     try {
       const data = await exp.mutateAsync('contacts');
-      downloadText(`contacts-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(data, ['name', 'phone', 'email', 'designation', 'company', 'owner', 'created_at', 'notes']));
+      printCsvPdf(`contacts-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(data, ['name', 'phone', 'email', 'designation', 'company', 'owner', 'created_at', 'notes']));
     } catch (e) { toast.error(errorMessage(e, t)); }
   };
 
@@ -44,7 +44,7 @@ export function ContactsPage() {
     <>
       <PageHeader title={t('crm.contacts')} description={q.data ? t('crm.contacts_count', { count: q.data.total }) : undefined}
         actions={<>
-          {can('data.export') && <Button variant="secondary" onClick={doExport} loading={exp.isPending} disabled={!hasFeature('export')} title={hasFeature('export') ? undefined : t('crm.export_plan')}><Download className="size-4" aria-hidden />{t('crm.export')}</Button>}
+          {can('data.export') && <Button variant="secondary" onClick={doExport} loading={exp.isPending} disabled={!hasFeature('export')} title={hasFeature('export') ? undefined : t('crm.export_plan')}><Download className="size-4" aria-hidden />{t('crm.export_pdf')}</Button>}
           {writable && <Button onClick={() => setOpen(true)}><Plus className="size-4" aria-hidden />{t('crm.new_contact')}</Button>}
         </>} />
       <Card>

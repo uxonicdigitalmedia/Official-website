@@ -1,3 +1,4 @@
+import { printTablePdf } from '@/lib/printPdf';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -43,11 +44,7 @@ export function PayrollPage() {
       absent_unpaid: r.lost_days, monthly_salary: r.monthly_salary, absent_rate: r.absent_rate ?? 'auto', absent_cut: r.absent_amount,
       earned: r.earned, allowances: r.allowances, bonus: r.bonus, deductions: r.deductions, net_pay: r.net_pay, status: r.status, paid_on: r.paid_on ?? '',
     })));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-    a.download = `payroll-${f.month}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+    printTablePdf('Payroll', Papa.parse<string[]>(csv, { skipEmptyLines: true }).data);
   };
 
   return (
@@ -55,7 +52,7 @@ export function PayrollPage() {
       <PageHeader title={t('hr.payroll')} description={t('hr.payroll_subtitle')}
         actions={<div className="flex flex-wrap items-center gap-2">
           <MonthNav month={f.month} onChange={(m) => setF({ month: m })} max={now} />
-          {can('data.export') && hasFeature('export') && rows.length > 0 && <Button variant="secondary" onClick={exportCsv}><Download className="size-4" aria-hidden />{t('crm.export')}</Button>}
+          {can('data.export') && hasFeature('export') && rows.length > 0 && <Button variant="secondary" onClick={exportCsv}><Download className="size-4" aria-hidden />{t('crm.export_pdf')}</Button>}
           {writable && <Button onClick={generate} loading={act.generate.isPending}>{rows.length ? <RotateCcw className="size-4" aria-hidden /> : <Calculator className="size-4" aria-hidden />}{rows.length ? t('hr.regenerate') : t('hr.generate')}</Button>}
         </div>} />
 

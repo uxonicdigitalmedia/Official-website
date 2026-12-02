@@ -141,7 +141,7 @@ export async function attendanceMonth(root, _p, query, alive) {
 
   root.innerHTML = `
     ${pageHead('Monthly attendance', fmonth(month),
-      `<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export CSV</button>
+      `<button class="btn btn-ghost" id="csv"><i class="fas fa-download"></i> Export PDF</button>
        <a class="btn btn-primary" href="#/attendance"><i class="fas fa-calendar-day"></i> Mark today</a>`)}
     <div class="toolbar">
       <div class="date-nav">
