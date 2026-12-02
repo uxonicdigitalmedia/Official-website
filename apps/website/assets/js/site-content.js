@@ -25,7 +25,7 @@ function renderMarquee(root, list) {
     for(const p of list){
       const tile=element(p.url&&safeUrl(p.url)?'a':'div','work-logo-tile');
       if(tile.tagName==='A'){tile.href=p.url;tile.target='_blank';tile.rel='noopener noreferrer';tile.setAttribute('aria-label',`View ${p.title}`);}
-      const img=element('img');img.src=p.image;img.alt=duplicate?'':p.title;img.loading='lazy';img.decoding='async';
+      const img=element('img');img.src=p.logo;img.alt=duplicate?'':p.title;img.loading='lazy';img.decoding='async';
       img.addEventListener('error',()=>{img.hidden=true;tile.append(element('span','work-logo-fallback',p.title));},{once:true});
       tile.append(img);group.append(tile);
     }
@@ -49,7 +49,7 @@ function renderWork() {
   document.querySelectorAll('[data-work-grid]').forEach(root=>{
     const marquee=root.dataset.workGrid==='home-marquee';
     const featured=root.dataset.workGrid==='featured'||marquee;
-    const list=featured?projects.filter(p=>p.featured).slice(0,marquee?20:4):projects.filter(p=>filter==='All'||p.categories.includes(filter));
+    const list=featured?projects.filter(p=>p.featured&&(!marquee||p.logo&&safeUrl(p.logo,'image'))).slice(0,marquee?20:4):projects.filter(p=>filter==='All'||p.categories.includes(filter));
     if(marquee)renderMarquee(root,list);else root.replaceChildren(...list.map(card));
     if(!featured)visible=list.length;
   });

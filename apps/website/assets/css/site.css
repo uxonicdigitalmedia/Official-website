@@ -763,11 +763,11 @@ textarea.field { height: 120px; padding: 16px 18px; resize: vertical; }
 .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
 
 /* Home featured work: client artwork moves continuously across the page. */
-.work-logo-marquee { width:100vw; margin-left:calc(50% - 50vw); overflow:hidden; padding:20px 0; mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent); }
+.work-logo-marquee { width:100vw; margin-left:calc(50% - 50vw); overflow:hidden; padding:38px 0; background:#090909; mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent); }
 .work-logo-track { display:flex; width:max-content; animation:work-logo-scroll 38s linear infinite; }
 .work-logo-group { display:flex; flex:none; gap:20px; padding-right:20px; }
-.work-logo-tile { display:grid; place-items:center; flex:none; width:210px; height:120px; padding:18px; border:1px solid var(--border); border-radius:24px; background:var(--surface); color:var(--ink); text-align:center; overflow:hidden; }
-.work-logo-tile img { display:block; width:100%; height:100%; object-fit:contain; filter:grayscale(1); opacity:.7; transition:filter .25s,opacity .25s,transform .25s; }
+.work-logo-tile { display:grid; place-items:center; flex:none; width:210px; height:120px; padding:18px; border:1px solid #3b3b3b; border-radius:24px; background:#aaa; color:#111; text-align:center; overflow:hidden; }
+.work-logo-tile img { display:block; width:100%; height:100%; object-fit:contain; filter:grayscale(1); opacity:.8; transition:filter .25s,opacity .25s,transform .25s; }
 .work-logo-tile:hover img,.work-logo-tile:focus-visible img { filter:none; opacity:1; transform:scale(1.04); }
 .work-logo-tile:focus-visible { outline:3px solid var(--violet); outline-offset:3px; }
 .work-logo-fallback { font-weight:700; line-height:1.2; }
