@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Our Work — UXONIC Admin</title>
+  <meta name="robots" content="noindex,nofollow"/>
+  <link rel="icon" type="image/jpeg" href="/images/fav.jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="/admin/assets/admin.css?v=2"/>
+<link rel="stylesheet" href="/admin/assets/content.css"/>
+</head>
+<body>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="/images/nav-logo-sm.png" alt="UXONIC" class="sidebar-logo-img"/>
+    <div><span class="sidebar-logo-text"><span>U</span>XO<span>N</span>IC</span><span class="sidebar-badge">Admin Panel</span></div>
+  </div>
+  <nav class="sidebar-nav">
+    <span class="sidebar-section-label">Main</span>
+    <a href="/admin/dashboard.html" class="nav-item" data-page="dashboard"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <span class="sidebar-section-label">Recruitment</span>
+    <a href="/admin/applications.html" class="nav-item" data-page="applications"><i class="fas fa-file-lines"></i> Applications</a>
+    <a href="/admin/jobs.html" class="nav-item" data-page="jobs"><i class="fas fa-briefcase"></i> Job Postings</a>
+    <span class="sidebar-section-label">Website</span>
+    <a href="/admin/work.html" class="nav-item" data-page="work"><i class="fas fa-briefcase"></i> Our Work</a>
+    <a href="/admin/content.html" class="nav-item" data-page="content"><i class="fas fa-pen-to-square"></i> Website Content</a>
+    <a href="/admin/contacts.html" class="nav-item" data-page="contacts"><i class="fas fa-envelope"></i> Messages</a>
+    <span class="sidebar-section-label">Business</span>
+    <a href="/admin/books.html" class="nav-item" data-page="books"><i class="fas fa-layer-group"></i> UXONIC Books</a>
+    <a href="/erp/" class="nav-item"><i class="fas fa-building"></i> ERP <span class="nav-badge">New</span></a>
+    <span class="sidebar-section-label">Account</span>
+    <a href="/admin/settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i> Settings</a>
+    <a href="/" target="_blank" class="nav-item"><i class="fas fa-arrow-up-right-from-square"></i> View Website</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar" id="sidebarUserAvatar">A</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sidebarUserName">Admin</div>
+        <div class="sidebar-user-role" id="sidebarUserRole">superadmin</div>
+      </div>
+      <a href="#" data-action="logout" class="sidebar-logout"><i class="fas fa-right-from-bracket"></i></a>
+    </div>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+    <div><div class="topbar-title">Our Work</div></div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-time" id="adminClock"></div>
+    <a href="#" data-action="logout" class="btn btn-ghost btn-sm"><i class="fas fa-right-from-bracket"></i> Logout</a>
+  </header>
+
+  <main class="page-body">
+    <div class="cms-tabs"><a href="/admin/content.html">Website content</a><a href="/admin/work.html" aria-current="page">Our Work</a></div>
+    <div class="cms-heading"><div><h1 style="font-size:28px;margin-bottom:10px">Work worth showing.</h1><p class="cms-intro">Upload client logos or project screenshots, choose categories, and publish. Featured projects also appear on Home and Services.</p></div><button class="btn btn-primary" id="addProject" disabled>Add project</button></div>
+    <div id="cmsStatus" class="cms-status" role="status"></div>
+    <details class="cms-group"><summary>First-time content storage setup</summary><div style="padding:0 20px 20px"><p class="cms-intro">Run the setup SQL once in your website Supabase project to enable publishing and image uploads. It preserves existing content and keeps drafts private.</p><button type="button" class="btn btn-ghost" id="cmsSetup">Get setup SQL</button><div id="cmsSetupResult"></div></div></details>
+    <details class="cms-group"><summary>Manage categories</summary><div style="padding:0 20px 20px"><label for="categoryNames">One category per line</label><textarea id="categoryNames" class="form-textarea" rows="5"></textarea><p class="cms-muted">Categories used by a project must remain until you update that project.</p><button type="button" class="btn btn-ghost" id="saveCategories" disabled>Save categories</button></div></details>
+    <form id="projectForm" class="cms-editor" hidden>
+      <div class="cms-heading"><h2 id="editorTitle" style="font-size:22px">Add a project</h2><button type="button" class="btn btn-ghost" id="cancelProject">Cancel</button></div>
+      <div class="cms-form-grid" style="margin-top:24px">
+        <div class="cms-field"><label for="projectTitle">Client / project name</label><input class="form-input" id="projectTitle" name="title" required maxlength="160"></div>
+        <div class="cms-field"><label for="projectIndustry">Industry</label><input class="form-input" id="projectIndustry" name="industry" maxlength="100" placeholder="Retail, education, hospitality…"></div>
+        <div class="cms-field cms-wide"><label for="projectDescription">Short description</label><textarea class="form-textarea" id="projectDescription" name="description" maxlength="1500" rows="3"></textarea></div>
+        <div class="cms-field"><label for="projectImage">Logo / screenshot URL</label><input class="form-input" id="projectImage" name="image" placeholder="Upload an image or paste its URL"><input type="file" id="projectUpload" accept="image/jpeg,image/png,image/webp" aria-label="Upload project image"><small>JPEG, PNG or WebP. Maximum 2 MB. Logos fit inside the card without cropping.</small><img id="projectPreview" class="cms-image-preview" alt="Project image preview" hidden></div>
+        <div class="cms-field"><label for="projectAlt">Image description</label><input class="form-input" id="projectAlt" name="imageAlt" maxlength="250"><label for="projectUrl" style="margin-top:18px">Project website (optional)</label><input class="form-input" id="projectUrl" name="url" placeholder="https://client.com"></div>
+        <div class="cms-field cms-wide"><label>Services / categories</label><div id="projectCategories" class="cms-category-options"></div></div>
+        <div class="cms-field"><label for="projectStatus">Visibility</label><select class="form-select" id="projectStatus" name="status"><option value="draft">Draft — only visible to admin</option><option value="published">Published — visible on website</option></select></div>
+        <div class="cms-field"><label for="projectOrder">Display order (lowest first)</label><input class="form-input" id="projectOrder" name="order" type="number" min="0" max="10000" step="1" value="0"></div>
+        <label class="cms-wide"><input type="checkbox" name="featured"> Feature on Home and Services</label>
+      </div>
+      <button class="btn btn-primary" id="saveProject" style="margin-top:24px">Save project</button>
+    </form>
+    <div class="cms-toolbar"><input id="workSearch" class="form-input" type="search" placeholder="Search projects" aria-label="Search projects"><button id="reloadWork" type="button" class="btn btn-ghost">Reload</button><a class="btn btn-ghost" href="/#work" target="_blank" rel="noopener">View Our Work</a></div>
+    <div id="projectList" class="cms-work-list"></div>
+  </main>
+</div>
+<script type="module" src="/admin/work.js"></script>
+</body>
+</html>

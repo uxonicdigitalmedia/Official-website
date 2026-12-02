@@ -1,0 +1,55 @@
+# GitHub Actions CI (typecheck, lint, tests, build). To turn it on, add this file in GitHub as
+# .github/workflows/ci.yml (Add file → Create new file), or push it with a login that has the "workflow" scope.
+
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://smoke-test.supabase.co
+          VITE_SUPABASE_ANON_KEY: smoke-anon-key
+          VITE_APP_URL: http://127.0.0.1:4173
+      - name: Bundle must not contain the service role key
+        run: "! grep -R -i 'service_role' web/dist/assets/*.js"
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run test:db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
+
+  edge-functions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - run: deno check */index.ts
+        working-directory: supabase/functions
+      - run: deno test -A _shared/
+        working-directory: supabase/functions

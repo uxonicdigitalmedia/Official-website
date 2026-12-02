@@ -1,0 +1,100 @@
+/* =====================================================================
+   Design tokens — the ONLY place colours live.
+   To rebrand, edit the values below; components use the semantic names.
+   Light values follow the UXONIC website (ink, violet, lavender, lime).
+   ===================================================================== */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f3f2ed;
+  --surface-ink: #111114;       /* dark panels on light pages (sidebar brand chip, popular plan) */
+  --on-surface-ink: #ffffff;
+
+  --text: #111114;
+  --text-body: #4f4f59;
+  --text-muted: #85858f;
+  --text-on-primary: #ffffff;
+  --text-on-accent: #111114;
+
+  --border: #e8e7e1;
+  --border-strong: #d3d1c8;
+
+  --primary: #111114;           /* main buttons */
+  --primary-hover: #2a2a31;
+  --accent: #e4ff1a;            /* highlight / call to action */
+  --accent-hover: #d6f000;
+  --accent-ink: #8fa300;        /* accent that reads on white */
+  --brand: #6b4eff;             /* links, focus, selected nav */
+  --brand-soft: #f0ebff;
+  --brand-muted: #c9b6ff;
+
+  --success: #2f7a2f;
+  --success-soft: #e7f6e7;
+  --warning: #a26a00;
+  --warning-soft: #fff4db;
+  --danger: #c93a3f;
+  --danger-soft: #fde8e8;
+  --on-danger: #ffffff;
+  --info: #6b4eff;
+  --info-soft: #f0ebff;
+
+  /* Brand panel (auth screens) — dark in both themes */
+  --panel: #111114;
+  --on-panel: #ffffff;
+  --panel-glow: rgba(107, 78, 255, 0.3);
+  --panel-accent: #e4ff1a;
+
+  --ring: rgba(107, 78, 255, 0.45);
+  --overlay: rgba(17, 17, 20, 0.45);
+  --shadow-sm: 0 1px 2px rgba(17, 17, 20, 0.04), 0 4px 16px rgba(17, 17, 20, 0.04);
+  --shadow-md: 0 2px 4px rgba(17, 17, 20, 0.04), 0 18px 48px rgba(17, 17, 20, 0.1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0e11;
+  --surface: #16161b;
+  --surface-2: #1e1e25;
+  --surface-ink: #e4ff1a;
+  --on-surface-ink: #111114;
+
+  --text: #f4f4f6;
+  --text-body: #c3c3cc;
+  --text-muted: #8a8a96;
+  --text-on-primary: #111114;
+  --text-on-accent: #111114;
+
+  --border: #2a2a33;
+  --border-strong: #3a3a45;
+
+  --primary: #f4f4f6;
+  --primary-hover: #ffffff;
+  --accent: #e4ff1a;
+  --accent-hover: #f0ff66;
+  --accent-ink: #e4ff1a;
+  --brand: #a996ff;
+  --brand-soft: #262040;
+  --brand-muted: #5b4aa8;
+
+  --success: #6fcf7a;
+  --success-soft: #16301a;
+  --warning: #f2b84b;
+  --warning-soft: #33270f;
+  --danger: #ff7a7f;
+  --danger-soft: #3a1618;
+  --on-danger: #111114;
+  --info: #a996ff;
+  --info-soft: #262040;
+
+  --panel: #08080a;
+  --on-panel: #ffffff;
+  --panel-glow: rgba(107, 78, 255, 0.28);
+  --panel-accent: #e4ff1a;
+
+  --ring: rgba(169, 150, 255, 0.5);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
