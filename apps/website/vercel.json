@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "buildCommand": null,
-  "outputDirectory": ".",
+  "buildCommand": "node ../../scripts/build-website.mjs --static",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "/careers.html",
@@ -183,5 +183,6 @@
         }
       ]
     }
-  ]
+  ],
+  "framework": null
 }

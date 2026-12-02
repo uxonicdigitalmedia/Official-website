@@ -78,3 +78,11 @@ The original website history is preserved in this repository. The prior Books re
 Website/server integration env stays at `apps/website/.env.local`; Books browser env stays at `apps/book/web/.env.local` when present. Copy the corresponding `.env.example` on a new checkout and configure values privately. Books operations scripts read the sibling website env via `../website/.env.local`.
 
 Open `UXONIC.code-workspace` for the full folder tree. Old `apps/books/` paths are now `apps/book/`.
+
+### Vercel Git deployments
+
+Set the Vercel project Root Directory to `apps/website`, with **Include files outside the root directory in the Build Step** enabled. Keep Framework Preset as Other and dashboard command overrides off. `apps/website/vercel.json` supplies the build command and `dist` output directory.
+
+The build copies the website and Books marketing/admin pages into `apps/website/dist`. Only public files go into this directory; Vercel builds `apps/website/api` as server functions separately, including the imported Books handler. Keep existing environment variables in Vercel. Redeploy the feature branch and verify `/`, `/books/`, `/admin/`, and `/api/admin/settings?cms=public` before merging to `main`. The CMS migration must also be applied for publishing.
+
+`npm run build:website` still creates the standalone `.build/website` deployment source for CLI deployments; it is not the Git project's Root Directory.
