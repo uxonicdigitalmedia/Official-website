@@ -1071,15 +1071,6 @@ export const CMS_FIELDS = [
     "source": "index.html"
   },
   {
-    "key": "main.0120",
-    "page": "Home",
-    "group": "Good ideas. Real work.",
-    "label": "Explore all our work",
-    "type": "text",
-    "default": "Explore all our work",
-    "source": "index.html"
-  },
-  {
     "key": "main.0121",
     "page": "Home",
     "group": "Your full-stack digital team",
