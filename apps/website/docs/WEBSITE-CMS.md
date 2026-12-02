@@ -53,3 +53,5 @@ npm run test:cms:browser         # optional, local server on port 5508
 ```
 
 Browser tests use an in-memory API fixture and do not write production data. They use the Books workspace's existing `playwright-core`; override `CHROME_PATH` and `CMS_TEST_URL` when needed. Live Supabase migration, image storage and email are separate integration checks.
+
+Home moving logo strip: upload a separate **Home moving-strip logo** for each published, featured project in Admin → Our Work. The project image continues to appear on the full Our Work page. Projects without a logo are omitted from the home strip.

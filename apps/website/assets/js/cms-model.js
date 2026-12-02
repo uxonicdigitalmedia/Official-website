@@ -20,14 +20,14 @@ export function normalizeWorks(works,categories) {
     const text=(k,max,required=false)=>{const v=String(p[k]??'').trim();if(v.length>max || (required&&!v))throw new Error(`Project ${index+1}: check ${k}.`);return v;};
     const id=text('id',80,true);
     if (!/^[a-zA-Z0-9_-]+$/.test(id)||ids.has(id)) throw new Error('Project IDs must be unique.'); ids.add(id);
-    const title=text('title',160,true), image=text('image',2000), url=text('url',2000);
-    if(!safeUrl(image,'image')||!safeUrl(url))throw new Error(`${title}: use a valid image or project URL.`);
+    const title=text('title',160,true), image=text('image',2000), logo=text('logo',2000), url=text('url',2000);
+    if(!safeUrl(image,'image')||!safeUrl(logo,'image')||!safeUrl(url))throw new Error(`${title}: use a valid image or project URL.`);
     if(!['draft','published'].includes(p.status))throw new Error(`${title}: choose draft or published.`);
     if(p.status==='published'&&!image)throw new Error(`${title}: add an image before publishing.`);
     if(!Array.isArray(p.categories)||p.categories.some(c=>!categories.includes(c)))throw new Error(`${title}: select existing categories.`);
     const order=Number(p.order??index);
     if(!Number.isSafeInteger(order)||order<0||order>10000)throw new Error(`${title}: order must be between 0 and 10000.`);
-    return {id,title,industry:text('industry',100),description:text('description',1500),image,imageAlt:text('imageAlt',250),url,categories:[...new Set(p.categories)],status:p.status,featured:p.featured===true,order};
+    return {id,title,industry:text('industry',100),description:text('description',1500),image,logo,imageAlt:text('imageAlt',250),url,categories:[...new Set(p.categories)],status:p.status,featured:p.featured===true,order};
   });
 }
 export function publicDocument(document={}) {
